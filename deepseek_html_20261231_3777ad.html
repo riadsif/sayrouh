@@ -1,0 +1,967 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#d4a94a">
+
+<!-- ===== Discord Embed / Open Graph ===== -->
+<meta property="og:title" content="King Sayrouh ✦">
+<meta property="og:description" content="الملك سايرو — صاحب السيادة، أونر سيرفرات ديسكورد، وصانع محتوى أنمي على يوتيوب. موقعٌ يعرّف بشخصي، اهتماماتي، وأماكن تواجدي. أهلاً وسهلاً بك في رحاب مملكتي.&#10;&#10;⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀زيارة الموقع 🌟⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀">
+<meta property="og:url" content="https://riadsif.github.io/sayrouh/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://raw.githubusercontent.com/riadsif/sayrouh/main/1798699280187.jpg">
+<meta property="og:image:alt" content="King Sayrouh ✦">
+<meta property="og:site_name" content="Sovereignty">
+<meta property="og:locale" content="ar_AR">
+<meta property="article:author" content="𝐒𝐚𝐲𝐫𝐨𝐮𝐡">
+
+<!-- ===== Twitter Card (fallback) ===== -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="King Sayrouh ✦">
+<meta name="twitter:description" content="الملك سايرو — صاحب السيادة، أونر سيرفرات ديسكورد، وصانع محتوى أنمي على يوتيوب. موقعٌ يعرّف بشخصي، اهتماماتي، وأماكن تواجدي. أهلاً وسهلاً بك في رحاب مملكتي.">
+<meta name="twitter:image" content="https://raw.githubusercontent.com/riadsif/sayrouh/main/1798699280187.jpg">
+<meta name="twitter:creator" content="@sayrouh">
+
+<title>King Sayrouh ✦ — Sovereignty</title>
+<link rel="icon" href="https://raw.githubusercontent.com/riadsif/sayrouh/main/avatar%20(1).gif">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700&family=Tajawal:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js"></script>
+<style>
+:root{
+  --bg:#050403;
+  --gold:#d4a94a;
+  --gold-2:#f4d77f;
+  --gold-3:#a37a2e;
+  --cream:#f3ebd6;
+  --muted:#a79874;
+  --line:rgba(212,169,74,.22);
+  --glass-bg-top:rgba(30,22,14,.58);
+  --glass-bg-bot:rgba(14,10,6,.52);
+  --glass-border:rgba(212,169,74,.28);
+  --glass-highlight:rgba(255,255,255,.09);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--cream);
+  font-family:'Amiri',serif;font-size:16px;line-height:1.9;
+  overflow-x:hidden;min-height:100vh;
+}
+::selection{background:rgba(212,169,74,.4);color:#fff}
+::-webkit-scrollbar{width:8px}
+::-webkit-scrollbar-track{background:#050403}
+::-webkit-scrollbar-thumb{background:rgba(212,169,74,.35);border-radius:4px}
+
+/* ===== Background (black only) ===== */
+.bg-base{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(180deg,#050403 0%,#080605 50%,#050403 100%);
+}
+
+#star-field{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.star{position:absolute;border-radius:50%;background:#f4d77f;animation:twinkle var(--dur,4s) var(--delay,0s) infinite ease-in-out;opacity:var(--op,.5)}
+@keyframes twinkle{0%,100%{opacity:var(--op,.5);transform:scale(1)}50%{opacity:calc(var(--op,.5) * 2.2);transform:scale(1.4)}}
+
+#rising-field{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.rise{position:absolute;bottom:-20px;border-radius:50%;background:#f4d77f;animation:riseUp var(--dur,14s) linear var(--delay,0s) infinite;opacity:0}
+@keyframes riseUp{
+  0%{transform:translate3d(0,0,0) scale(var(--s,1));opacity:0}
+  8%{opacity:var(--op,.85)}
+  85%{opacity:var(--op,.85)}
+  100%{transform:translate3d(var(--drift,0px),-115vh,0) scale(calc(var(--s,1) * .6));opacity:0}
+}
+
+/* ===== Hamburger ===== */
+.hamburger{
+  position:fixed;top:20px;right:20px;z-index:70;
+  width:48px;height:48px;padding:0;
+  background:rgba(20,15,9,.88);
+  border:1px solid var(--line);border-radius:14px;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+  box-shadow:0 8px 24px rgba(0,0,0,.55);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  transition:all .3s;
+}
+.hamburger span{display:block;width:22px;height:1.5px;background:var(--gold-2);border-radius:2px;transition:all .3s}
+.hamburger:hover{border-color:rgba(244,215,127,.6)}
+.hamburger:hover span{background:var(--gold)}
+
+/* ===== Drawer ===== */
+.drawer-overlay{position:fixed;inset:0;z-index:80;background:rgba(5,4,3,.78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .35s ease}
+.drawer-overlay.open{opacity:1;pointer-events:auto}
+.drawer{
+  position:fixed;top:0;right:0;width:min(340px, 86vw);
+  height:100vh;height:100dvh;z-index:90;
+  background:linear-gradient(165deg, #140f09 0%, #0a0705 100%);
+  border-left:1px solid rgba(212,169,74,.35);
+  box-shadow:-20px 0 60px rgba(0,0,0,.85);
+  transform:translateX(100%);transition:transform .35s cubic-bezier(.4,0,.2,1);
+  display:flex;flex-direction:column;padding:24px 20px;overflow-y:auto;
+}
+.drawer.open{transform:translateX(0)}
+.drawer-header{display:flex;align-items:center;justify-content:space-between;padding-bottom:18px;margin-bottom:12px;border-bottom:1px solid rgba(212,169,74,.15)}
+.drawer-title{font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:22px;background:linear-gradient(180deg,#fdf6dc 0%,#f4d77f 50%,#c69a4e 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.drawer-close{width:36px;height:36px;padding:0;border-radius:50%;background:rgba(244,215,127,.08);border:1px solid rgba(212,169,74,.35);color:var(--gold-2);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:20px;line-height:1;font-family:serif;transition:all .25s}
+.drawer-close:hover{background:rgba(244,215,127,.15);border-color:rgba(244,215,127,.6)}
+.drawer-nav{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.drawer-item{display:flex;align-items:center;gap:14px;padding:14px 14px;border-radius:16px;text-decoration:none;color:var(--cream);border:1px solid transparent;transition:all .25s;position:relative}
+.drawer-item:hover{background:rgba(244,215,127,.08);border-color:rgba(212,169,74,.3)}
+.drawer-item.active{background:rgba(244,215,127,.12);border-color:rgba(244,215,127,.5)}
+.drawer-icon{width:44px;height:44px;flex-shrink:0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 30% 30%, rgba(244,215,127,.25), rgba(163,122,46,.12));border:1px solid rgba(212,169,74,.4);color:var(--gold-2)}
+.drawer-icon svg{width:20px;height:20px;stroke-width:1.8}
+.drawer-item-title{font-family:'Amiri',serif;font-weight:700;font-size:17px;color:var(--cream);margin-bottom:3px}
+.drawer-item-desc{font-size:13px;color:var(--muted);line-height:1.5}
+
+/* ===== Main ===== */
+main{position:relative;z-index:2;padding-top:70px}
+[data-view][hidden]{display:none!important}
+
+/* ===== HERO ===== */
+.hero{padding:20px 20px 0;position:relative}
+.hero-frame{max-width:1080px;margin:0 auto;position:relative}
+
+.banner{
+  position:relative;aspect-ratio:850/280;width:100%;
+  border-radius:28px;overflow:hidden;
+  border:1px solid rgba(212,169,74,.32);
+  box-shadow:0 26px 70px rgba(0,0,0,.85);
+  background:#050403;
+}
+.banner img{width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0}
+.banner::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:linear-gradient(90deg,rgba(5,4,3,.35) 0%,transparent 15%,transparent 85%,rgba(5,4,3,.35) 100%),linear-gradient(180deg,transparent 60%,rgba(5,4,3,.4) 100%)}
+
+.avatar-section{position:relative;text-align:center;margin-top:36px;z-index:2;padding:0 20px}
+.avatar-frame{display:inline-block;position:relative}
+
+.avatar-ring{
+  position:relative;width:170px;height:170px;border-radius:50%;padding:5px;
+  background:conic-gradient(from 220deg,#a37a2e,#f4d77f,#d4a94a,#f8e9b0,#a37a2e,#d4a94a,#f4d77f,#a37a2e);
+  box-shadow:0 14px 38px rgba(0,0,0,.85),inset 0 0 14px rgba(0,0,0,.4);
+  z-index:1;
+}
+.avatar-ring::before{content:"";position:absolute;inset:-8px;border-radius:50%;border:1px solid rgba(212,169,74,.45);animation:ringPulse 3s ease-in-out infinite;pointer-events:none}
+@keyframes ringPulse{0%,100%{opacity:.35;transform:scale(1)}50%{opacity:.95;transform:scale(1.04)}}
+
+.avatar-inner{width:100%;height:100%;border-radius:50%;overflow:hidden;background:#0a0805;position:relative}
+.avatar-inner img{width:100%;height:100%;object-fit:cover;display:block;position:relative;z-index:1}
+
+.hero-name{
+  margin:26px 0 0;
+  font-family:'Playfair Display',serif;font-weight:700;font-size:52px;line-height:1.1;letter-spacing:.01em;
+  background:linear-gradient(180deg,#fdf6dc 0%,#f4d77f 42%,#c69a4e 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
+  filter:drop-shadow(0 3px 8px rgba(0,0,0,.8));
+}
+
+.hero-roles{
+  margin-top:18px;display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;
+  font-family:'Playfair Display',serif;font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-2);font-weight:500;
+}
+.hero-roles .dot{width:5px;height:5px;background:var(--gold);transform:rotate(45deg);display:inline-block}
+
+.hero-quote-block{margin:40px auto 0;max-width:680px;position:relative;padding:0 20px}
+.hero-quote{
+  margin:0;font-family:'Playfair Display',serif;font-weight:700;font-size:44px;line-height:1.2;letter-spacing:-.01em;
+  background:linear-gradient(180deg,#fdf6dc 0%,#f4d77f 40%,#c69a4e 85%,#9a7638 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
+  filter:drop-shadow(0 3px 8px rgba(0,0,0,.85));
+  font-style:italic;position:relative;z-index:2;
+}
+.hero-quote-attrib{margin-top:14px;font-family:'Playfair Display',serif;font-style:italic;font-weight:400;font-size:14px;letter-spacing:.15em;color:var(--muted);text-transform:uppercase;position:relative;z-index:2}
+
+/* ===== Sections ===== */
+.section{max-width:920px;margin:60px auto 0;padding:0 20px;position:relative}
+.section:first-child{margin-top:0}
+
+.about-text{
+  text-align:center;font-family:'Amiri',serif;font-size:19px;line-height:2.1;
+  color:var(--cream);max-width:660px;margin:0 auto;
+}
+.about-text strong{color:var(--gold-2);font-weight:700}
+
+/* ===== Traits ===== */
+.traits{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.trait{
+  position:relative;padding:38px 24px 32px;text-align:center;
+  background:linear-gradient(160deg, var(--glass-bg-top) 0%, var(--glass-bg-bot) 100%);
+  border:1px solid var(--glass-border);border-radius:24px;
+  transition:all .45s cubic-bezier(.4,0,.2,1);overflow:hidden;
+  -webkit-backdrop-filter:blur(20px) saturate(1.25);backdrop-filter:blur(20px) saturate(1.25);
+  box-shadow:0 14px 40px rgba(0,0,0,.5),inset 0 1px 0 var(--glass-highlight);
+}
+.trait::before{content:"";position:absolute;top:0;left:22%;right:22%;height:1px;background:linear-gradient(90deg,transparent,var(--gold-2),transparent);opacity:.5;transition:opacity .35s}
+.trait:hover{transform:translateY(-6px);border-color:rgba(244,215,127,.55);box-shadow:0 20px 48px rgba(0,0,0,.65)}
+.trait:hover::before{opacity:1}
+.trait-icon{
+  width:60px;height:60px;margin:0 auto 18px;
+  display:flex;align-items:center;justify-content:center;
+  border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,rgba(244,215,127,.28),rgba(163,122,46,.14));
+  border:1px solid rgba(212,169,74,.5);
+  box-shadow:0 0 0 4px rgba(212,169,74,.05),inset 0 1px 0 rgba(255,255,255,.18),0 6px 18px rgba(0,0,0,.5);
+  color:var(--gold-2);
+}
+.trait-icon svg{width:28px;height:28px;stroke-width:1.6}
+.trait-title{font-family:'Amiri',serif;font-weight:700;font-size:22px;color:var(--cream);margin:0 0 10px;letter-spacing:.01em}
+.trait-desc{font-size:15px;line-height:1.9;color:var(--muted);margin:0}
+
+/* ===== Links ===== */
+.links{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.link-card{
+  display:flex;align-items:center;gap:14px;
+  padding:24px 22px;
+  background:linear-gradient(160deg, var(--glass-bg-top) 0%, var(--glass-bg-bot) 100%);
+  border:1px solid var(--glass-border);border-radius:24px;
+  text-decoration:none;color:var(--cream);
+  position:relative;overflow:hidden;
+  transition:all .4s cubic-bezier(.4,0,.2,1);
+  -webkit-backdrop-filter:blur(20px) saturate(1.25);backdrop-filter:blur(20px) saturate(1.25);
+  box-shadow:0 14px 40px rgba(0,0,0,.5),inset 0 1px 0 var(--glass-highlight);
+}
+.link-card::before{content:"";position:absolute;top:0;left:22%;right:22%;height:1px;background:linear-gradient(90deg,transparent,var(--gold-2),transparent);opacity:.5;transition:opacity .35s}
+.link-card:hover{transform:translateY(-4px);border-color:rgba(244,215,127,.6);box-shadow:0 18px 44px rgba(0,0,0,.65)}
+.link-card:hover::before{opacity:1}
+.link-icon{
+  width:52px;height:52px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,rgba(244,215,127,.3),rgba(163,122,46,.14));
+  border:1px solid rgba(212,169,74,.5);color:var(--gold-2);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 6px 18px rgba(0,0,0,.5);
+}
+.link-icon svg{width:22px;height:22px;stroke-width:1.8}
+.link-info{min-width:0;flex:1}
+.link-label{font-family:'Playfair Display',serif;font-size:10.5px;letter-spacing:.26em;color:var(--gold);text-transform:uppercase;margin-bottom:5px;font-weight:600}
+.link-value{font-family:'Playfair Display',serif;font-weight:500;font-size:18px;color:var(--cream);letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.link-arrow{color:var(--gold);opacity:.5;flex-shrink:0;transition:transform .3s,opacity .3s}
+.link-arrow svg{width:16px;height:16px}
+.link-card:hover .link-arrow{opacity:1;transform:translateX(-4px)}
+
+/* ===== Card (glass) ===== */
+.card{
+  background:linear-gradient(160deg, var(--glass-bg-top) 0%, var(--glass-bg-bot) 100%);
+  border:1px solid var(--glass-border);
+  border-radius:24px;
+  padding:32px 28px;
+  -webkit-backdrop-filter:blur(20px) saturate(1.25);
+  backdrop-filter:blur(20px) saturate(1.25);
+  box-shadow:
+    0 14px 40px rgba(0,0,0,.5),
+    inset 0 1px 0 var(--glass-highlight),
+    inset 0 -1px 0 rgba(0,0,0,.2);
+  position:relative;overflow:hidden;
+}
+.card::before{
+  content:"";position:absolute;top:0;left:22%;right:22%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold-2),transparent);
+  opacity:.5;
+}
+.card-label{
+  font-family:'Playfair Display',serif;
+  font-size:11px;font-weight:600;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--gold);
+  margin-bottom:18px;text-align:center;
+}
+.card-value-big{
+  font-family:'Amiri',serif;font-size:26px;font-weight:700;
+  color:var(--cream);text-align:center;letter-spacing:.01em;line-height:1.4;
+}
+
+/* ===== Personal description text ===== */
+.personal-desc-text{
+  font-family:'Amiri',serif;
+  font-size:18px;
+  line-height:2.1;
+  color:var(--cream);
+  text-align:center;
+  margin:0;
+  max-width:700px;
+  margin-left:auto;
+  margin-right:auto;
+}
+.personal-desc-text strong{color:var(--gold-2);font-weight:700}
+
+/* ===== Thinking circle ===== */
+.thinking-card{text-align:center;padding:40px 28px 36px}
+.thinking-chart{position:relative;width:100%;max-width:260px;aspect-ratio:1;margin:0 auto}
+.thinking-svg{width:100%;height:100%;display:block}
+.thinking-center{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.thinking-center-label{font-family:'Amiri',serif;font-weight:700;font-size:19px;color:var(--gold-2);letter-spacing:.02em}
+.thinking-legend{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px;padding-top:24px;border-top:1px solid rgba(212,169,74,.14)}
+.legend-item{display:flex;align-items:center;justify-content:center;gap:10px}
+.legend-dot{width:13px;height:13px;border-radius:50%;flex-shrink:0}
+.legend-dot.red{background:#e63946}
+.legend-dot.blue{background:#4a90e2}
+.legend-dot.purple{background:#a855f7}
+.legend-text{text-align:right}
+.legend-name{font-family:'Amiri',serif;font-size:14px;font-weight:700;color:var(--cream);line-height:1.3;margin-bottom:2px}
+.legend-percent{font-family:'Playfair Display',serif;font-size:19px;font-weight:700;color:var(--gold-2);letter-spacing:.02em;line-height:1.1}
+
+/* ===== MBTI ===== */
+.mbti-card{text-align:center}
+.mbti-code{
+  font-family:'Playfair Display',serif;
+  font-size:72px;font-weight:900;letter-spacing:.08em;line-height:1;
+  background:linear-gradient(180deg, #fdf6dc 0%, #f4d77f 45%, #c69a4e 100%);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+  filter:drop-shadow(0 3px 8px rgba(0,0,0,.8));
+  margin:6px 0 12px;
+}
+.mbti-name{font-family:'Amiri',serif;font-size:20px;font-weight:700;color:var(--gold-2);letter-spacing:.02em}
+
+/* ===== Fields of interest heading ===== */
+.interests-heading{text-align:center;margin-bottom:34px}
+.interests-heading-label{font-family:'Playfair Display',serif;font-size:11px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.interests-heading-title{font-family:'Amiri',serif;font-size:30px;font-weight:700;color:var(--cream);letter-spacing:.01em;margin:0}
+
+/* ===== Interest cards ===== */
+.interests-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.interest-card{
+  position:relative;
+  padding:36px 26px 30px;
+  background:linear-gradient(160deg, var(--glass-bg-top) 0%, var(--glass-bg-bot) 100%);
+  border:1px solid var(--glass-border);
+  border-radius:24px;
+  -webkit-backdrop-filter:blur(20px) saturate(1.25);
+  backdrop-filter:blur(20px) saturate(1.25);
+  box-shadow:0 14px 40px rgba(0,0,0,.5),inset 0 1px 0 var(--glass-highlight);
+  transition:all .45s cubic-bezier(.4,0,.2,1);
+  overflow:hidden;
+}
+.interest-card::before{
+  content:"";position:absolute;top:0;left:22%;right:22%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold-2),transparent);
+  opacity:.5;transition:opacity .35s;
+}
+.interest-card:hover{
+  transform:translateY(-6px);
+  border-color:rgba(244,215,127,.55);
+  box-shadow:0 22px 54px rgba(0,0,0,.7);
+}
+.interest-card:hover::before{opacity:1}
+
+.interest-icon{
+  width:60px;height:60px;margin:0 auto 18px;
+  display:flex;align-items:center;justify-content:center;
+  border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,rgba(244,215,127,.3),rgba(163,122,46,.14));
+  border:1px solid rgba(212,169,74,.5);
+  box-shadow:0 0 0 4px rgba(212,169,74,.05),inset 0 1px 0 rgba(255,255,255,.18),0 6px 18px rgba(0,0,0,.5);
+  color:var(--gold-2);
+}
+.interest-icon svg{width:28px;height:28px;stroke-width:1.6}
+.interest-title{
+  font-family:'Amiri',serif;font-weight:700;font-size:24px;
+  color:var(--cream);text-align:center;margin:0 0 12px;letter-spacing:.01em;
+}
+.interest-desc{
+  font-family:'Amiri',serif;font-size:15.5px;line-height:1.95;
+  color:var(--muted);text-align:center;margin:0 0 20px;
+}
+.interest-divider{
+  width:60%;height:1px;margin:0 auto 18px;
+  background:linear-gradient(90deg,transparent,rgba(212,169,74,.4),transparent);
+}
+.interest-examples{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.example-pill{
+  display:inline-flex;align-items:center;
+  padding:7px 16px;border-radius:999px;
+  background:rgba(244,215,127,.08);
+  border:1px solid rgba(212,169,74,.4);
+  color:var(--gold-2);
+  font-family:'Amiri',serif;font-size:13.5px;font-weight:600;
+  transition:all .25s;
+}
+.example-pill:hover{background:rgba(244,215,127,.16);border-color:rgba(244,215,127,.7)}
+
+/* ===== Tags ===== */
+.tag-cloud{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.tag{
+  display:inline-flex;align-items:center;padding:9px 18px;border-radius:999px;
+  background:rgba(244,215,127,.08);border:1px solid rgba(212,169,74,.4);
+  color:var(--gold-2);font-size:14px;font-weight:600;font-family:'Amiri',serif;
+  transition:all .25s;
+}
+.tag:hover{background:rgba(244,215,127,.16);border-color:rgba(244,215,127,.7);transform:translateY(-2px)}
+
+/* ===== Color chips ===== */
+.color-chips{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.color-chip{display:inline-flex;align-items:center;gap:10px;padding:10px 20px;border-radius:999px;font-size:15px;font-weight:700;font-family:'Amiri',serif;border:1px solid rgba(244,215,127,.3)}
+.color-chip .swatch{width:18px;height:18px;border-radius:50%;border:2px solid rgba(255,255,255,.4);flex-shrink:0}
+.color-chip.burgundy{background:rgba(122,30,43,.35);color:#f3d7d7}
+.color-chip.burgundy .swatch{background:#7c2030}
+.color-chip.gold{background:rgba(212,169,74,.2);color:#f4d77f}
+.color-chip.gold .swatch{background:#d4a94a}
+.color-chip.black{background:rgba(10,8,6,.55);color:#d7cfbd;border-color:rgba(243,235,214,.25)}
+.color-chip.black .swatch{background:#0a0806;border-color:rgba(243,235,214,.5)}
+.color-chip.white{background:rgba(243,235,214,.14);color:#f3ebd6;border-color:rgba(243,235,214,.5)}
+.color-chip.white .swatch{background:#f3ebd6;border-color:rgba(255,255,255,.8)}
+
+/* ===== Info rows ===== */
+.info-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:2px}
+.info-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 4px;border-bottom:1px dashed rgba(212,169,74,.15)}
+.info-row:last-child{border-bottom:none}
+.info-key{font-family:'Amiri',serif;font-size:15px;color:var(--muted);font-weight:600}
+.info-val{font-family:'Playfair Display',serif;font-size:16px;color:var(--cream);font-weight:500;text-align:left}
+.info-val.ph{color:rgba(167,152,116,.5);letter-spacing:.1em}
+
+/* Footer */
+footer{
+  margin-top:90px;padding:34px 20px 48px;
+  border-top:1px solid rgba(212,169,74,.15);
+  text-align:center;position:relative;
+}
+footer::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:70px;height:1px;background:linear-gradient(90deg,transparent,var(--gold-2),transparent)}
+.footer-quote{
+  font-family:'Playfair Display',serif;font-style:italic;font-size:22px;margin:0;letter-spacing:.01em;
+  background:linear-gradient(180deg,#fdf6dc 0%,#f4d77f 50%,#c69a4e 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
+  filter:drop-shadow(0 2px 6px rgba(0,0,0,.7));
+}
+.footer-mark{display:block;margin-top:14px;font-family:'Playfair Display',serif;font-size:10px;letter-spacing:.32em;color:rgba(212,169,74,.55);font-weight:600}
+
+/* ===== Responsive ===== */
+@media(max-width:900px){
+  .interests-grid{grid-template-columns:1fr;gap:14px}
+  .interests-heading-title{font-size:24px}
+}
+
+@media(max-width:768px){
+  main{padding-top:60px}
+  .hamburger{top:14px;right:14px;width:44px;height:44px;border-radius:12px}
+  .hero{padding:12px 16px 0}
+  .banner{border-radius:20px}
+  .avatar-section{margin-top:24px}
+  .avatar-ring{width:120px;height:120px;padding:4px}
+  .hero-name{font-size:32px;margin-top:20px}
+  .hero-roles{font-size:10.5px;letter-spacing:.22em;gap:10px}
+  .hero-quote{font-size:26px}
+  .hero-quote-block{margin-top:26px}
+  .section{margin-top:44px}
+  .about-text{font-size:16px;line-height:2}
+  .personal-desc-text{font-size:15.5px;line-height:2}
+  .traits,.links{grid-template-columns:1fr;gap:14px}
+  .trait{padding:28px 20px 26px;border-radius:20px}
+  .trait-icon{width:52px;height:52px;margin-bottom:14px}
+  .trait-icon svg{width:24px;height:24px}
+  .trait-title{font-size:19px}
+  .trait-desc{font-size:14.5px}
+  .link-card{padding:20px 18px;border-radius:20px}
+  .link-icon{width:46px;height:46px}
+  .link-icon svg{width:20px;height:20px}
+  .link-value{font-size:16px}
+  .footer-quote{font-size:17px}
+  .card{padding:24px 20px;border-radius:20px}
+  .card-value-big{font-size:21px}
+  .mbti-code{font-size:56px}
+  .mbti-name{font-size:18px}
+  .thinking-card{padding:30px 20px 28px}
+  .thinking-chart{max-width:210px}
+  .thinking-center-label{font-size:16px}
+  .thinking-legend{gap:8px;margin-top:24px;padding-top:20px}
+  .legend-item{gap:7px}
+  .legend-dot{width:10px;height:10px}
+  .legend-name{font-size:12px}
+  .legend-percent{font-size:14px}
+  .interest-card{padding:28px 20px 24px;border-radius:20px}
+  .interest-icon{width:52px;height:52px;margin-bottom:14px}
+  .interest-icon svg{width:24px;height:24px}
+  .interest-title{font-size:20px}
+  .interest-desc{font-size:14.5px}
+  .interests-heading-title{font-size:22px}
+  .example-pill{font-size:12.5px;padding:6px 13px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<div class="bg-base" aria-hidden="true"></div>
+<div id="star-field" aria-hidden="true"></div>
+<div id="rising-field" aria-hidden="true"></div>
+
+<button class="hamburger" id="hamburger" aria-label="القائمة" aria-expanded="false">
+  <span></span>
+  <span></span>
+  <span></span>
+</button>
+
+<div class="drawer-overlay" id="drawer-overlay"></div>
+
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-header">
+    <div class="drawer-title" dir="ltr">Sayrouh</div>
+    <button class="drawer-close" id="drawer-close" aria-label="إغلاق">×</button>
+  </div>
+  <nav class="drawer-nav">
+    <a href="#home" class="drawer-item" data-nav="home">
+      <span class="drawer-icon"><i data-lucide="home"></i></span>
+      <div>
+        <div class="drawer-item-title">الرئيسية</div>
+        <div class="drawer-item-desc">نبذة عني ومواقعي</div>
+      </div>
+    </a>
+    <a href="#personality" class="drawer-item" data-nav="personality">
+      <span class="drawer-icon"><i data-lucide="brain"></i></span>
+      <div>
+        <div class="drawer-item-title">شخصيتي</div>
+        <div class="drawer-item-desc">نمط تفكيري وصفاتي</div>
+      </div>
+    </a>
+    <a href="#interests" class="drawer-item" data-nav="interests">
+      <span class="drawer-icon"><i data-lucide="sparkles"></i></span>
+      <div>
+        <div class="drawer-item-title">اهتمامات</div>
+        <div class="drawer-item-desc">ما يستحوذ على اهتمامي</div>
+      </div>
+    </a>
+    <a href="#extra" class="drawer-item" data-nav="extra">
+      <span class="drawer-icon"><i data-lucide="info"></i></span>
+      <div>
+        <div class="drawer-item-title">معلومات إضافية</div>
+        <div class="drawer-item-desc">أوقات تواجدي</div>
+      </div>
+    </a>
+  </nav>
+</aside>
+
+<main>
+
+  <!-- ============ HOME ============ -->
+  <div data-view="home">
+
+    <section class="hero">
+      <div class="hero-frame">
+        <div class="banner">
+          <img
+            src="https://raw.githubusercontent.com/riadsif/sayrouh/main/banner%20(1).gif"
+            alt="Sovereignty banner"
+            onerror="this.style.display='none'"
+          >
+        </div>
+      </div>
+
+      <div class="avatar-section">
+        <div class="avatar-frame">
+          <div class="avatar-ring">
+            <div class="avatar-inner">
+              <img
+                src="https://raw.githubusercontent.com/riadsif/sayrouh/main/avatar%20(1).gif"
+                alt="King Sayrouh"
+                onerror="this.style.display='none'"
+              >
+            </div>
+          </div>
+        </div>
+
+        <h1 class="hero-name" dir="ltr">King Sayrouh ✦</h1>
+
+        <div class="hero-roles" dir="ltr">
+          <span>Content Creator</span>
+          <span class="dot"></span>
+          <span>Sovereign</span>
+        </div>
+
+        <div class="hero-quote-block">
+          <p class="hero-quote" dir="ltr">Sovereignty, until the end!</p>
+          <div class="hero-quote-attrib" dir="ltr">— King Sayrouh</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <p class="about-text">
+        الملك <strong>سايرو</strong>، صاحبُ السيادة، وأونرُ سيرفرات ديسكورد، وصانعُ المحتوى على يوتيوب.
+      </p>
+    </section>
+
+    <section class="section">
+      <div class="links">
+        <a class="link-card" href="https://www.youtube.com/@sayrouh" target="_blank" rel="noopener noreferrer">
+          <div class="link-icon"><i data-lucide="youtube"></i></div>
+          <div class="link-info">
+            <div class="link-label">YouTube</div>
+            <div class="link-value" dir="ltr">@sayrouh</div>
+          </div>
+          <div class="link-arrow"><i data-lucide="arrow-left"></i></div>
+        </a>
+        <a class="link-card" href="https://www.instagram.com/auran_off/" target="_blank" rel="noopener noreferrer">
+          <div class="link-icon"><i data-lucide="instagram"></i></div>
+          <div class="link-info">
+            <div class="link-label">Instagram</div>
+            <div class="link-value" dir="ltr">@auran_off</div>
+          </div>
+          <div class="link-arrow"><i data-lucide="arrow-left"></i></div>
+        </a>
+        <a class="link-card" href="https://discord.gg/WdxjNY2DMc" target="_blank" rel="noopener noreferrer">
+          <div class="link-icon"><i data-lucide="message-circle"></i></div>
+          <div class="link-info">
+            <div class="link-label">Discord</div>
+            <div class="link-value">Auran Kingdom</div>
+          </div>
+          <div class="link-arrow"><i data-lucide="arrow-left"></i></div>
+        </a>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ============ PERSONALITY ============ -->
+  <div data-view="personality" hidden>
+
+    <section class="section">
+      <div class="card">
+        <div class="card-label">نبذة</div>
+        <p class="personal-desc-text">
+          أُدعى <strong>رياض</strong>، وأُقيمُ في الجزائر، وأبلغُ السادسة عشرة من عمري، وأدينُ بالإسلام على المذهب السني. أتميّزُ بروحٍ سياديّة، ومنطقٍ رصين، وحكمةٍ نافذة، وعطفٍ لا يُفارقني.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="card thinking-card">
+        <div class="thinking-chart">
+          <svg viewBox="0 0 240 240" class="thinking-svg" aria-label="نمط تفكير: 46% مشاعر، 44% عقل، 10% مصالح">
+            <circle cx="120" cy="120" r="95" fill="rgba(8, 6, 4, 0.75)" stroke="rgba(212, 169, 74, 0.35)" stroke-width="1"/>
+            <circle cx="120" cy="120" r="110" fill="none" stroke="rgba(255,255,255,.04)" stroke-width="20"/>
+            <circle cx="120" cy="120" r="110" fill="none"
+              stroke="#e63946" stroke-width="20"
+              stroke-dasharray="317.93 373.22" stroke-dashoffset="0"
+              transform="rotate(-90 120 120)"/>
+            <circle cx="120" cy="120" r="110" fill="none"
+              stroke="#4a90e2" stroke-width="20"
+              stroke-dasharray="304.11 387.04" stroke-dashoffset="-317.93"
+              transform="rotate(-90 120 120)"/>
+            <circle cx="120" cy="120" r="110" fill="none"
+              stroke="#a855f7" stroke-width="20"
+              stroke-dasharray="69.12 622.03" stroke-dashoffset="-622.04"
+              transform="rotate(-90 120 120)"/>
+          </svg>
+          <div class="thinking-center">
+            <div class="thinking-center-label">نمط تفكير</div>
+          </div>
+        </div>
+
+        <div class="thinking-legend">
+          <div class="legend-item">
+            <span class="legend-dot red"></span>
+            <div class="legend-text">
+              <div class="legend-name">المشاعر</div>
+              <div class="legend-percent">46%</div>
+            </div>
+          </div>
+          <div class="legend-item">
+            <span class="legend-dot blue"></span>
+            <div class="legend-text">
+              <div class="legend-name">العقل</div>
+              <div class="legend-percent">44%</div>
+            </div>
+          </div>
+          <div class="legend-item">
+            <span class="legend-dot purple"></span>
+            <div class="legend-text">
+              <div class="legend-name">المصالح</div>
+              <div class="legend-percent">10%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="card">
+        <div class="card-label">نمط شخصيتي</div>
+        <div class="card-value-big">المنطقي الحكيم الهادئ</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="traits">
+        <div class="trait">
+          <div class="trait-icon"><i data-lucide="scale"></i></div>
+          <h3 class="trait-title">المنطق</h3>
+          <p class="trait-desc">الميل الشديد للمنطق الصارم.</p>
+        </div>
+        <div class="trait">
+          <div class="trait-icon"><i data-lucide="lightbulb"></i></div>
+          <h3 class="trait-title">الحكمة</h3>
+          <p class="trait-desc">اتخاذ قرارات بناءً على عدة عوامل: من منطق ومشاعر.</p>
+        </div>
+        <div class="trait">
+          <div class="trait-icon"><i data-lucide="anchor"></i></div>
+          <h3 class="trait-title">الرزانة</h3>
+          <p class="trait-desc">عقل متيقظ، ويجيد التعامل مع المشاكل.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="card mbti-card">
+        <div class="card-label">مؤشر بريجز · MBTI</div>
+        <div class="mbti-code" dir="ltr">INTJ</div>
+        <div class="mbti-name">المهندس</div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ============ INTERESTS ============ -->
+  <div data-view="interests" hidden>
+
+    <section class="section">
+      <div class="interests-heading">
+        <div class="interests-heading-label">Fields of Interest</div>
+        <h2 class="interests-heading-title">المجالات الحائزة على إعجابي</h2>
+      </div>
+      <div class="interests-grid">
+
+        <article class="interest-card">
+          <div class="interest-icon"><i data-lucide="cpu"></i></div>
+          <h3 class="interest-title">التكنولوجيا</h3>
+          <p class="interest-desc">شغفٌ بابتكار الجديد، وإيمانٌ بأنّ أرقى ما يُبدعه العقلُ يولدُ عند التقاء البرمجة بالميكانيكا.</p>
+          <div class="interest-divider"></div>
+          <div class="interest-examples">
+            <span class="example-pill">أنظمة مستقلة</span>
+            <span class="example-pill">روبوتات</span>
+          </div>
+        </article>
+
+        <article class="interest-card">
+          <div class="interest-icon"><i data-lucide="tv"></i></div>
+          <h3 class="interest-title">الأنمي</h3>
+          <p class="interest-desc">ميلٌ إلى الأعمال الفلسفيّة المعقّدة، والشونين الجادّ؛ لستُ من مدمني الأوتاكو، بل مشاهدٌ يعرف كيف يختار.</p>
+          <div class="interest-divider"></div>
+          <div class="interest-examples">
+            <span class="example-pill">غموض</span>
+            <span class="example-pill">شونين</span>
+            <span class="example-pill">خيال علمي</span>
+            <span class="example-pill">دراما</span>
+          </div>
+        </article>
+
+        <article class="interest-card">
+          <div class="interest-icon"><i data-lucide="gamepad-2"></i></div>
+          <h3 class="interest-title">الألعاب</h3>
+          <p class="interest-desc">انجذابٌ إلى ألعاب الاستراتيجيّة والبناء المعقّد، حيثُ تُختبر العقولُ قبل الأصابع، وتُبنى العوالمُ لا تُستهلك.</p>
+          <div class="interest-divider"></div>
+          <div class="interest-examples">
+            <span class="example-pill">شطرنج</span>
+            <span class="example-pill">ماين كرافت</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="card">
+        <div class="card-label">من الألوان</div>
+        <div class="color-chips">
+          <span class="color-chip burgundy"><span class="swatch"></span>البرغندي</span>
+          <span class="color-chip gold"><span class="swatch"></span>الذهبي</span>
+          <span class="color-chip black"><span class="swatch"></span>الأسود</span>
+          <span class="color-chip white"><span class="swatch"></span>الأبيض</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="card">
+        <div class="card-label">اهتمامي بالأنمي</div>
+        <ul class="info-list">
+          <li class="info-row">
+            <span class="info-key">الأنمي المفضّل</span>
+            <span class="info-val">روروني كينشن</span>
+          </li>
+          <li class="info-row">
+            <span class="info-key">الشخصية المفضّلة</span>
+            <span class="info-val">هيمورا كينشن</span>
+          </li>
+          <li class="info-row">
+            <span class="info-key">التصنيفات المفضّلة</span>
+            <span class="info-val">الغموض · الشونين · الخيال العلمي · الدراما</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="card">
+        <div class="card-label">تفضيلات عامة</div>
+        <ul class="info-list">
+          <li class="info-row">
+            <span class="info-key">المظهر المفضّل</span>
+            <span class="info-val ph">—</span>
+          </li>
+          <li class="info-row">
+            <span class="info-key">الموسيقى</span>
+            <span class="info-val ph">—</span>
+          </li>
+          <li class="info-row">
+            <span class="info-key">الأجواء</span>
+            <span class="info-val">ملكية · فيكتورية</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="card">
+        <div class="card-label">وسوم</div>
+        <div class="tag-cloud">
+          <span class="tag">الأنمي والمانجا</span>
+          <span class="tag">المنطق والفلسفة</span>
+          <span class="tag">السيادة</span>
+          <span class="tag">الأجواء الفيكتورية</span>
+          <span class="tag">صناعة المحتوى</span>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ============ EXTRA ============ -->
+  <div data-view="extra" hidden>
+
+    <section class="section">
+      <div class="card">
+        <div class="card-label">ساعات التواجد</div>
+        <ul class="info-list">
+          <li class="info-row">
+            <span class="info-key">YouTube</span>
+            <span class="info-val">من 10 إلى 30 دقيقة</span>
+          </li>
+          <li class="info-row">
+            <span class="info-key">Discord</span>
+            <span class="info-val">من 1 إلى 3 ساعات</span>
+          </li>
+          <li class="info-row">
+            <span class="info-key">Instagram</span>
+            <span class="info-val">متغير</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="card">
+        <div class="card-label">معلومات أخرى</div>
+        <ul class="info-list">
+          <li class="info-row">
+            <span class="info-key">المنطقة الزمنية</span>
+            <span class="info-val">توقيت الجزائر (GMT+1)</span>
+          </li>
+          <li class="info-row">
+            <span class="info-key">التواصل للتعاون</span>
+            <span class="info-val ph">—</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+  </div>
+
+</main>
+
+<footer>
+  <p class="footer-quote" dir="ltr">Sovereignty, until the end!</p>
+  <span class="footer-mark" dir="ltr">KING SAYROUH ✦</span>
+</footer>
+
+<script>
+(function generateStars(){
+  const field = document.getElementById('star-field');
+  const count = window.innerWidth < 768 ? 60 : 100;
+  for (let i = 0; i < count; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = 0.8 + Math.random() * 1.8;
+    s.style.width = size + 'px';
+    s.style.height = size + 'px';
+    s.style.left = Math.random() * 100 + '%';
+    s.style.top = Math.random() * 100 + '%';
+    s.style.setProperty('--dur', (3 + Math.random() * 5) + 's');
+    s.style.setProperty('--delay', (Math.random() * 5) + 's');
+    s.style.setProperty('--op', (0.25 + Math.random() * 0.55).toFixed(2));
+    field.appendChild(s);
+  }
+})();
+
+(function generateRising(){
+  const field = document.getElementById('rising-field');
+  const count = window.innerWidth < 768 ? 18 : 38;
+  for (let i = 0; i < count; i++) {
+    const p = document.createElement('div');
+    p.className = 'rise';
+    const size = 2 + Math.random() * 3;
+    p.style.width = size + 'px';
+    p.style.height = size + 'px';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.setProperty('--dur', (10 + Math.random() * 14) + 's');
+    p.style.setProperty('--delay', (Math.random() * 20) + 's');
+    p.style.setProperty('--drift', ((Math.random() - 0.5) * 200) + 'px');
+    p.style.setProperty('--s', (0.7 + Math.random() * 0.9).toFixed(2));
+    p.style.setProperty('--op', (0.55 + Math.random() * 0.4).toFixed(2));
+    field.appendChild(p);
+  }
+})();
+
+const hamburger = document.getElementById('hamburger');
+const drawer = document.getElementById('drawer');
+const overlay = document.getElementById('drawer-overlay');
+const closeBtn = document.getElementById('drawer-close');
+
+function openDrawer() {
+  drawer.classList.add('open');
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  hamburger.setAttribute('aria-expanded', 'true');
+}
+function closeDrawer() {
+  drawer.classList.remove('open');
+  overlay.classList.remove('open');
+  document.body.style.overflow = '';
+  hamburger.setAttribute('aria-expanded', 'false');
+}
+
+hamburger.addEventListener('click', openDrawer);
+closeBtn.addEventListener('click', closeDrawer);
+overlay.addEventListener('click', closeDrawer);
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && drawer.classList.contains('open')) closeDrawer();
+});
+document.querySelectorAll('.drawer-item').forEach(a => {
+  a.addEventListener('click', () => closeDrawer());
+});
+
+const VIEWS = ['home', 'personality', 'interests', 'extra'];
+
+function showView(name) {
+  document.querySelectorAll('[data-view]').forEach(v => {
+    v.hidden = v.dataset.view !== name;
+  });
+  document.querySelectorAll('.drawer-item').forEach(a => {
+    a.classList.toggle('active', a.dataset.nav === name);
+  });
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+function router() {
+  let hash = location.hash.replace(/^#\/?/, '') || 'home';
+  if (!VIEWS.includes(hash)) hash = 'home';
+  showView(hash);
+}
+
+window.addEventListener('hashchange', router);
+
+router();
+if (window.lucide) lucide.createIcons();
+</script>
+</body>
+</html>
